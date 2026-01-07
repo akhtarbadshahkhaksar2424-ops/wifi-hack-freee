@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi Hack – Demo</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0b0f1a;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.box{
+  width:95%;
+  max-width:420px;
+  background:#12182b;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 0 25px #00f2ff55;
+}
+
+h1{text-align:center;color:#00f2ff;}
+p{text-align:center;color:#aaa;}
+
+.section{margin-top:15px;}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:8px;
+  background:#2a2f45;
+  color:#ccc;
+  font-size:15px;
+  cursor:pointer;
+}
+
+button.active{
+  background:#00f2ff;
+  color:#000;
+}
+
+button.primary{
+  background:#00f2ff;
+  color:#000;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border-radius:8px;
+  border:none;
+  background:#0b0f1a;
+  color:#00f2ff;
+  font-size:15px;
+  outline:none;
+}
+
+.progress{
+  width:100%;
+  background:#222;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+
+.bar{
+  height:18px;
+  width:0%;
+  background:#00f2ff;
+}
+
+.code{
+  background:#000;
+  padding:8px;
+  margin-top:6px;
+  border-radius:6px;
+}
+
+.hidden{display:none;}
+small{color:#888;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>WiFi Hack</h1>
+<p>Demo / Educational Interface</p>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- TELEGRAM -->
+  <div class="section">
+    <p>🔒 Join Telegram to continue</p>
+    <button class="primary" onclick="openTelegram()">Join Telegram Channel</button>
+    <button onclick="unlock()">I Joined (Continue)</button>
+  </div>
+
+  <!-- WIFI NAME -->
+  <div class="section">
+    <h3>WiFi Name</h3>
+    <input type="text" id="wifiName" placeholder="Enter WiFi Name (SSID)">
+  </div>
+
+  <!-- WIFI TYPE -->
+  <div class="section">
+    <h3>WiFi Type</h3>
+    <button onclick="select(this,'wifi')">Mobile WiFi</button>
+    <button onclick="select(this,'wifi')">Router</button>
+    <button onclick="select(this,'wifi')">Other</button>
+  </div>
+
+  <!-- DEVICE -->
+  <div class="section">
+    <h3>Device</h3>
+    <button onclick="select(this,'device')">Android</button>
+    <button onclick="select(this,'device')">iPhone</button>
+  </div>
+
+  <button class="primary" onclick="start()">Start Scan</button>
+</div>
+
+<!-- SCAN -->
+<div id="scan" class="hidden">
+  <p id="scanText">Initializing…</p>
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="hidden">
+  <p><small>Demo results for:</small></p>
+  <div class="code" id="ssidResult"></div>
+
+  <div class="code">Afghan@2025</div>
+  <div class="code">KabulNet_112</div>
+  <div class="code">ZeroHack_X</div>
+  <div class="code">Admin@Wifi</div>
+</div>
+
+</div>
+
+<script>
+let wifiSelected=false;
+let deviceSelected=false;
+
+function openTelegram(){
+  window.open("https://t.me/ak_tech_pro2025","_blank");
+}
+
+function unlock(){
+  alert("Verified. Continue.");
+}
+
+function select(btn,type){
+  let group=document.querySelectorAll(
+    type==="wifi" ?
+    ".section:nth-of-type(3) button" :
+    ".section:nth-of-type(4) button"
+  );
+  group.forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+
+  if(type==="wifi") wifiSelected=true;
+  if(type==="device") deviceSelected=true;
+}
+
+function start(){
+  let ssid=document.getElementById("wifiName").value.trim();
+
+  if(ssid===""){
+    alert("Please enter WiFi Name");
+    return;
+  }
+  if(!wifiSelected || !deviceSelected){
+    alert("Please select WiFi type and device");
+    return;
+  }
+
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("scan").classList.remove("hidden");
+
+  let bar=document.getElementById("bar");
+  let text=document.getElementById("scanText");
+  let w=0;
+
+  let i=setInterval(()=>{
+    w++;
+    bar.style.width=w+"%";
+
+    if(w==30) text.innerText="Connecting to "+ssid+"…";
+    if(w==60) text.innerText="Bypassing security…";
+    if(w==85) text.innerText="Extracting keys…";
+    if(w>=100){
+      clearInterval(i);
+      document.getElementById("scan").classList.add("hidden");
+      document.getElementById("result").classList.remove("hidden");
+      document.getElementById("ssidResult").innerText="SSID: "+ssid;
+    }
+  },30);
+}
+</script>
+
+</body>
+</html>
